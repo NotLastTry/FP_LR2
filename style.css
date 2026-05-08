@@ -1,0 +1,402 @@
+/* ----- Базовые стили (не зависят от темы) ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    /* Убираем центрирование через flex */
+    background: var(--bg-gradient);
+    transition: background 0.3s ease, color 0.2s ease;
+}
+
+/* Эффект зернистости (только для тёмной темы, в светлой будет полупрозрачный) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.todo-container {
+    width: 500px;
+    max-width: 90%;
+    /* Новое позиционирование: слева с отступами */
+    margin: 40pt 0 40pt 60pt; /* сверху, справа, снизу, слева */
+    padding: 25px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    background: var(--container-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--container-border);
+    box-shadow: 0 0 20px var(--shadow-color), inset 0 0 10px rgba(210, 180, 100, 0.1);
+}
+
+/* Адаптация для маленьких экранов (ширина менее 700px) */
+@media (max-width: 700px) {
+    .todo-container {
+        margin: 20pt 20pt 20pt 20pt; /* уменьшаем отступы */
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* ----- Переключатель "День/Ночь" с вращением (круг) ----- */
+.theme-switch-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 30%, #ffdd77, #ff9933);
+    border-radius: 50%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2), inset 0 0 8px rgba(255,255,200,0.6);
+}
+
+/* Линия горизонта (половина круга) */
+.horizon {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, #2c3e50, #8e9eae);
+    border-radius: 0 0 50% 50%;
+    transition: background 0.3s;
+}
+
+/* Солнце / Луна */
+.sun-moon {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ffdd88;
+    border-radius: 50%;
+    bottom: 15px;
+    left: 5px;
+    box-shadow: 0 0 12px #ffaa44;
+    transition: all 0.4s ease;
+}
+
+/* При включении (светлая тема) – поворачиваем на 180 градусов */
+.theme-switch input:checked + .slider {
+    transform: rotate(180deg);
+}
+
+/* Меняем цвета горизонта при активации (день -> ночь) */
+.theme-switch input:checked + .slider .horizon {
+    background: linear-gradient(to top, #1a2a3a, #3a4a5a);
+}
+
+/* Солнце превращается в луну */
+.theme-switch input:checked + .slider .sun-moon {
+    background: #e0e0e0;
+    box-shadow: 0 0 8px #b0b0b0;
+    transform: translateX(10px);
+}
+
+/* ----- ТЁМНАЯ ТЕМА (Nier: Automata – терминал) ----- */
+html[data-theme="dark"] {
+    --bg-gradient: radial-gradient(circle at 20% 30%, #0a0c10, #030405);
+    --container-bg: rgba(10, 14, 23, 0.75);
+    --container-border: rgba(200, 180, 120, 0.3);
+    --text-primary: #e0d5b9;
+    --text-secondary: #cfc6ae;
+    --text-muted: #6e654c;
+    --input-bg: rgba(0, 0, 0, 0.6);
+    --input-border: #5a4a2e;
+    --input-focus: #c9aa5f;
+    --btn-bg: rgba(20, 20, 30, 0.9);
+    --btn-border: #7a6842;
+    --btn-hover-bg: #2a2418;
+    --btn-active-bg: #2c2418;
+    --task-border: rgba(90, 70, 45, 0.5);
+    --task-hover-bg: rgba(30, 25, 20, 0.6);
+    --checkbox-border: #9e874d;
+    --checkbox-checked: #7a6234;
+    --delete-btn-border: #634e2a;
+    --delete-btn-hover-bg: #3a2b1c;
+    --shadow-color: rgba(0,0,0,0.6);
+}
+
+/* СВЕТЛАЯ ТЕМА (Nier: пустыня / песок) */
+html[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f5e7d3, #e0cba0);
+    --container-bg: rgba(255, 248, 235, 0.9);
+    --container-border: rgba(160, 120, 80, 0.5);
+    --text-primary: #3a2c1c;
+    --text-secondary: #5a4a32;
+    --text-muted: #a5927a;
+    --input-bg: #fffef7;
+    --input-border: #c7b59b;
+    --input-focus: #b87c4a;
+    --btn-bg: #f0e4d0;
+    --btn-border: #c2a578;
+    --btn-hover-bg: #e4d4b8;
+    --btn-active-bg: #dac8a6;
+    --task-border: #e0cfb5;
+    --task-hover-bg: rgba(200, 180, 140, 0.2);
+    --checkbox-border: #b87c4a;
+    --checkbox-checked: #c28a56;
+    --delete-btn-border: #c28a56;
+    --delete-btn-hover-bg: #f4ded0;
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+/* Применение переменных */
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+}
+
+.todo-container {
+    background: var(--container-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--container-border);
+    box-shadow: 0 0 20px var(--shadow-color), inset 0 0 10px rgba(210, 180, 100, 0.1);
+}
+
+h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: 400;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    text-align: center;
+    color: var(--text-primary);
+    text-shadow: 0 0 5px #8b6b3d;
+    border-bottom: 1px solid var(--container-border);
+    display: inline-block;
+    width: auto;
+    margin: 0 auto 20px;
+    padding-bottom: 8px;
+}
+
+/* Зернистость только для тёмной темы */
+html[data-theme="dark"] body::before {
+    background: repeating-radial-gradient(circle, rgba(0,0,0,0.2) 1px, transparent 2px);
+}
+html[data-theme="light"] body::before {
+    background: none;
+}
+
+/* Поле ввода и кнопки */
+#taskInput {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    padding: 10px 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    outline: none;
+    transition: all 0.2s;
+}
+
+#taskInput:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 6px var(--input-focus);
+}
+
+button {
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    padding: 8px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Эффект глитча (шума) при наведении на кнопки */
+button:hover {
+    animation: glitch 0.2s linear;
+    background: var(--btn-hover-bg);
+    border-color: var(--input-focus);
+    box-shadow: 0 0 8px rgba(200, 170, 90, 0.6);
+    text-shadow: 0 0 2px rgba(255, 220, 120, 0.8);
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); opacity: 1; }
+    20% { transform: translate(-1px, 1px); text-shadow: -1px 0 rgba(255, 80, 40, 0.5); }
+    40% { transform: translate(1px, -1px); text-shadow: 1px 0 rgba(0, 200, 255, 0.3); }
+    60% { transform: translate(-1px, -1px); text-shadow: -1px 0 rgba(255, 200, 0, 0.4); }
+    80% { transform: translate(1px, 0); text-shadow: 1px 0 rgba(255, 80, 40, 0.3); }
+    100% { transform: translate(0); opacity: 1; }
+}
+
+.todo-filters button.active {
+    background: var(--btn-active-bg);
+    border-color: var(--input-focus);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.4), 0 0 4px var(--input-focus);
+}
+
+.hidden-filters {
+    display: none;
+}
+
+/* Список задач */
+/* Поля ввода */
+#taskTitle, #taskDesc {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    outline: none;
+    transition: all 0.2s;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    resize: vertical;
+}
+#taskDesc {
+    font-size: 0.8rem;
+}
+#taskTitle:focus, #taskDesc:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 6px var(--input-focus);
+}
+/* Контейнер для заголовка, описания и даты в элементе списка */
+.task-content {
+    flex: 1;
+}
+.task-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+.task-desc {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-bottom: 4px;
+    white-space: pre-wrap;
+}
+.task-date {
+    font-size: 0.65rem;
+    font-family: monospace;
+    opacity: 0.6;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--task-border);
+    transition: 0.15s linear;
+    animation: fadeInTerminal 0.2s ease;
+}
+
+.task-item:hover {
+    background: var(--task-hover-bg);
+    border-left: 2px solid var(--input-focus);
+    padding-left: 10px;
+}
+
+.task-checkbox {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--checkbox-border);
+    background: rgba(0,0,0,0.2);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.task-checkbox:checked {
+    background: var(--checkbox-checked);
+    border-color: var(--input-focus);
+}
+
+.task-checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    font-size: 12px;
+    color: #0c0b08;
+    left: 3px;
+    top: 0px;
+    font-weight: bold;
+}
+
+.task-item span {
+    flex: 1;
+    font-family: 'Inter', monospace;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid var(--delete-btn-border);
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    color: var(--delete-btn-border);
+}
+
+.delete-btn:hover {
+    background: var(--delete-btn-hover-bg);
+    border-color: var(--input-focus);
+    color: var(--input-focus);
+}
+
+@keyframes fadeInTerminal {
+    0% { opacity: 0; transform: translateX(-8px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: var(--task-border);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--input-focus);
+    border-radius: 2px;
+}

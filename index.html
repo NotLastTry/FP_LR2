@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список задач – Nier: Automata</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="todo-container">
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider">
+                    <span class="horizon"></span>
+                    <span class="sun-moon"></span>
+                </span>
+            </label>
+        </div>
+        <h1>✧ YoRHa Tasks ✧</h1>
+        <div class="todo-input">
+            <input type="text" id="taskTitle" placeholder="Название задачи *">
+            <textarea id="taskDesc" rows="2" placeholder="Описание (необязательно)"></textarea>
+            <button id="addButton">+ Добавить</button>
+        </div>
+        <div class="todo-filters">
+            <button data-filter="all">Все</button>
+            <button data-filter="active">Активные</button>
+            <button data-filter="completed">Выполненные</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
